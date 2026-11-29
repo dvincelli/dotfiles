@@ -27,6 +27,10 @@ nvim:
 
 vim:
 	ln -sf $(PWD)/vimrc ~/.vimrc
+	mkdir -p ~/.vim
+	ln -sf $(PWD)/vim/config ~/.vim/config
+	ln -sf $(PWD)/vim/ftplugin ~/.vim/ftplugin
+	ln -sf $(PWD)/vim/after ~/.vim/after
 
 gitprompt:
 	curl -L -s https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh > ~/.git-prompt.sh
@@ -56,4 +60,4 @@ zsh:
 #	yq -r '.brew[]' < packages.yaml | xargs -L1 brew install
 #endif
 
-.PHONY: all ackrc bashrc bin screenrc tmux mysql nvim rgignore nvm gitconfig pb packages gitprompt
+.PHONY: all ackrc bashrc bin screenrc tmux mysql nvim rgignore nvm gitconfig pb packages gitprompt vim
