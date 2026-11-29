@@ -1,6 +1,17 @@
 set completeopt=menuone,noinsert,noselect
 set completefunc=SmartComplete
 
+set wildmenu		" enable wildmenu
+set wildmode=list:longest,full	" match order
+set wildchar=<tab>	" complete on tab
+set wildignore+=.git,*.pyc,*.egg,./data/**,./build/**,./dist/**,./*.egg-info/**,./*.egg/,data/*,build/*,dist/*,*.egg-info,*.egg/**
+
+" change default auto-complete menu colors
+"highlight Pmenu ctermfg=1 ctermbg=4 guibg=grey30
+
+" do not complete on these
+set suffixes+=.bak,~,.swp,.o,.info,.aux,.log,.dvi,.bbl,.blg,.brf,.cb,.ind,.idx,.ilg,.inx,.out,.toc,.cmi,.cmo,.swo,.pyc,TAGS
+
 function! SmartTab()
     if pumvisible()
         let l:ci = complete_info()

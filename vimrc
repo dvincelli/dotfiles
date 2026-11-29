@@ -40,7 +40,7 @@ set number		" line numbers
 set hlsearch		" highlight search matches
 
 " <esc> also turns off highlighted matches
-nnoremap <esc> <esc>:nohl<cr>
+"nnoremap <esc> <esc>:nohl<cr>
 set incsearch		" incremental search (jump to partial match)
 set smartcase		" if I put case variation in my search, it's cause I care
 set showmatch		" show matching brackets
@@ -68,27 +68,27 @@ set ttymouse=xterm2	" scroll, select
 "
 set viminfo='50,\"100,:1000,%,n~/.viminfo
 
-" completion
-set wildmenu		" enable wildmenu
-set wildmode=list:longest,full	" match order
-set wildchar=<tab>	" complete on tab
-set wildignore+=.git,*.pyc,*.egg,./data/**,./build/**,./dist/**,./*.egg-info/**,./*.egg/,data/*,build/*,dist/*,*.egg-info,*.egg/**
-
-" change default auto-complete menu colors
-"highlight Pmenu ctermfg=1 ctermbg=4 guibg=grey30
-
-" do not complete on these
-set suffixes+=.bak,~,.swp,.o,.info,.aux,.log,.dvi,.bbl,.blg,.brf,.cb,.ind,.idx,.ilg,.inx,.out,.toc,.cmi,.cmo,.swo,.pyc,TAGS
-
 " recursive search for files - :find *.py
-set path+=**
+set path=.,**,,
 
 " fix for broken or slow syntax highlighting
 set re=0
 
 " vim-test
 set timeoutlen=500
-set timeout
+
+" persistent undo
+set undofile
+set undodir=~/.vim/undo//   et timeout
+
+if has('patch-9.1.0375')
+  packadd comment       " comment lines: gcc for current line
+  packadd editorconfig  " honor .editorconfig for indent, etc. settings
+  packadd hlyank        " flash the ysnked region
+  packadd matchit       " filetype aware matching
+  packadd osc52         " makes "+y work over SSH without X11 forwarding
+  packadd nohlsearch    " remove highlight after brief (4s) timeout
+endif
 
 " enable syntax highliting
 syntax on
