@@ -27,7 +27,7 @@ nvim:
 
 vim:
 	ln -sf $(PWD)/vimrc ~/.vimrc
-	mkdir -p ~/.vim
+	mkdir -p ~/.vim/undo
 	ln -sf $(PWD)/vim/config ~/.vim/config
 	ln -sf $(PWD)/vim/ftplugin ~/.vim/ftplugin
 	ln -sf $(PWD)/vim/after ~/.vim/after
