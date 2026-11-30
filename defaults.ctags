@@ -1,3 +1,6 @@
+--tag-relative=yes
+--extras=+q
+--fields=+lK
 --exclude=.git
 --exclude=node_modules
 --exclude=dist
