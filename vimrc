@@ -104,6 +104,18 @@ source ~/.vim/config/grep.vim
 source ~/.vim/config/netrw.vim
 source ~/.vim/config/completion.vim
 
+" after reading a file, restore last cursor position
+augroup RestoreCursor
+  autocmd!
+  autocmd BufReadPost *
+    \ let line = line("'\"")
+    \ | if line >= 1 && line <= line("$") && &filetype !~# 'commit'
+    \      && index(['xxd', 'gitrebase'], &filetype) == -1
+    \      && !&diff
+    \ |   execute "normal! g`\""
+    \ | endif
+augroup END
+
 " autoreload vimrc edits
 augroup reload_vimrc
   autocmd!
