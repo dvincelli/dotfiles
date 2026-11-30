@@ -11,3 +11,5 @@
 --exclude=.stack-work
 --exclude=*.min.js
 --exclude=*.min.css
+--exclude=*-lock.json
+--exclude=*.lock
