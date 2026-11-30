@@ -111,7 +111,7 @@ augroup reload_vimrc
 augroup END
 
 " ctags
-command! Ctags execute '!uctags -R . --exclude=.git --exclude=node_modules --exclude=dist --exclude=build --exclude=data'
+command! Ctags execute '!uctags -R .'
 
 " Conditional include of ~/.vimrc.local
 if filereadable(expand("~/.vimrc.local"))

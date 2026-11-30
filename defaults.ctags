@@ -1,0 +1,13 @@
+--exclude=.git
+--exclude=node_modules
+--exclude=dist
+--exclude=_build
+--exclude=build
+--exclude=data
+--exclude=target
+--exclude=__pycache__
+--exclude=*.egg-info
+--exclude=vendor
+--exclude=.stack-work
+--exclude=*.min.js
+--exclude=*.min.css

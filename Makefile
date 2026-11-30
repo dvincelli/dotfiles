@@ -45,6 +45,10 @@ pb:
 nerdfonts:
 	./install-nerd-fonts.sh
 
+uctags:
+	mkdir -p ~/.ctags.d
+	ln -s $(PWD)/defaults.ctags ~/.ctags.d/defaults.ctags
+
 zsh:
 	ln -sf $(PWD)/zshrc ~/.zshrc
 	ln -sf $(PWD)/zshrc.d ~/.zshrc.d
