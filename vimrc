@@ -40,7 +40,8 @@ set number		" line numbers
 set hlsearch		" highlight search matches
 
 " <esc> also turns off highlighted matches
-"nnoremap <esc> <esc>:nohl<cr>
+" nnoremap <esc> <esc>:nohl<cr>
+" not needed with pack nohlsearch
 set incsearch		" incremental search (jump to partial match)
 set smartcase		" if I put case variation in my search, it's cause I care
 set showmatch		" show matching brackets
@@ -69,25 +70,28 @@ set ttymouse=xterm2	" scroll, select
 set viminfo='50,\"100,:1000,%,n~/.viminfo
 
 " recursive search for files - :find *.py
+" excludes default path /usr/include
 set path=.,**,,
 
 " fix for broken or slow syntax highlighting
 set re=0
 
-" vim-test
+" vim-test (no plugins right now, so this is not needed)
 set timeoutlen=500
+set timeout
 
 " persistent undo
 set undofile
-set undodir=~/.vim/undo//   et timeout
+set undodir=~/.vim/undo//
 
 if has('patch-9.1.0375')
   packadd comment       " comment lines: gcc for current line
   packadd editorconfig  " honor .editorconfig for indent, etc. settings
-  packadd hlyank        " flash the ysnked region
+  packadd hlyank        " flash the yanked region
   packadd matchit       " filetype aware matching
   packadd osc52         " makes "+y work over SSH without X11 forwarding
   packadd nohlsearch    " remove highlight after brief (4s) timeout
+  packadd editexisting  " e brings to already opened file
 endif
 
 " enable syntax highliting
@@ -105,6 +109,9 @@ augroup reload_vimrc
   autocmd!
   autocmd BufWritePost $MYVIMRC nested source $MYVIMRC
 augroup END
+
+" ctags
+command! Ctags execute '!uctags -R . --exclude=.git --exclude=node_modules --exclude=dist --exclude=build --exclude=data'
 
 " Conditional include of ~/.vimrc.local
 if filereadable(expand("~/.vimrc.local"))
