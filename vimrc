@@ -124,6 +124,7 @@ augroup END
 
 " ctags
 command! Ctags execute '!uctags -R .'
+set tags=./tags,tags;
 
 " Conditional include of ~/.vimrc.local
 if filereadable(expand("~/.vimrc.local"))
