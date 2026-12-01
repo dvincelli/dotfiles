@@ -100,6 +100,7 @@ filetype plugin on
 filetype indent on
 
 source ~/.vim/config/ui.vim
+source ~/.vim/config/git.vim
 source ~/.vim/config/grep.vim
 source ~/.vim/config/netrw.vim
 source ~/.vim/config/completion.vim
