@@ -1,3 +1,33 @@
+! Global Xft DPI & Subpixel rendering
+! Decent values: 144 196 (ThinkPad X1 Nano has 196 PPI)
+Xft.dpi: 144
+Xft.antialias: true
+Xft.hinting: true
+Xft.hintstyle: hintslight
+Xft.rgba: rgb
+! XTerm TrueType Font (11pt @ 144 DPI = ~16.5pt visual size)
+XTerm*termName: xterm-256color
+!XTerm*faceName: Monospace
+!XTerm*faceName: Spleen
+XTerm*faceName: Terminus
+XTerm*faceSize: 12
+XTerm*renderFont: true
+XTerm*scrollBar: false
+! For better mouse integration with vim
+XTerm*allowMouseOps: True
+XTerm*selectToClipboard: true
+XTerm*VT100*translations: #override \n\
+    Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \n\
+XTerm*vt100.translations: #override \
+    Mod4 <Key>Tab: nothing()      Ctrl Shift <Key>V: insert-selection(CLIPBOARD)
+XTerm*loginShell: true
+! dmenu
+!dmenu.font: monospace-11
+!dmenu.font: spleen-11
+dmenu.font: terminus-12
+! Cursor size
+Xcursor.size: 48
+Xcursor.theme: Adwaita
 ! Dracula Xresources palette
 *.foreground: #F8F8F2
 *.background: #282A36
@@ -17,7 +47,10 @@
 *.color14:    #9AEDFE
 *.color7:     #BFBFBF
 *.color15:    #E6E6E6
-XTerm*faceName: Monospace
-XTerm*faceSize: 10
-XTerm*scrollBar: false
-XTerm*scaleHeight: 0.98
+! XConsole, other apps using the Athena toolkit - find with xlsfonts
+! NB: pkg_add spleen
+!*font: -misc-spleen-medium-r-normal--32-320-72-72-c-160-iso10646-1
+!*font: -misc-spleen-medium-r-normal--64-640-72-72-c-320-iso10646-1
+!*font: -misc-spleen-medium-r-normal--24-240-72-72-c-120-iso10646-1
+*font: -xos4-terminus-medium-r-normal--24-240-72-72-c-120-iso10646-1
+
